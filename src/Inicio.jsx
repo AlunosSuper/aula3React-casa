@@ -5,6 +5,13 @@ import { Entrada } from "./componentes/Entrada"
 import { useState } from "react"
 import styled from "styled-components"
 
+  const ItemLista = styled.div`
+  display: flex;
+  align-items: center;
+  gap: 10px; // Espaço entre o texto e o botão
+  margin-bottom: 10px;
+  width: 100%;
+`;
 
 export function Inicio() {
   const [lista, definirLista] = useState([])
@@ -24,17 +31,11 @@ export function Inicio() {
     definirLista(novaLista)
   }
 
-  const ItemLista = styled.div`
-  display: flex;
-  align-items: center;
-  gap: 10px; // Espaço entre o texto e o botão
-  margin-bottom: 10px;
-  width: 100%;
-`;
+
   return (
     <>
       <Titulo nome="Velejando com o React" />
-      //Desafio Médio 2: Contador de Tarefas
+      
       <p>Você tem {lista.length} tarefas hoje!</p>
 
 
@@ -46,30 +47,29 @@ export function Inicio() {
 
       <Campo id="2">
         {
-    lista.map(function(item) {
-      return (
-        <ItemLista key={item}>
-          {/* O Texto da tarefa */}
-          <div style={{ flex: 1 }}> 
-            <Conteudo texto={item} />
-          </div>
+        lista.map(function(item) {
+          return (
+            <ItemLista key={item}>
+              {/* O Texto da tarefa */}
+              <div style={{ flex: 1 }}> 
+                <Conteudo texto={item} />
+              </div>
 
-          {/* O Botão de Excluir estilizado */}
-          <button 
-            onClick={() => Remover(item)}
-            style={{
-              background: '#b4b3b76d',
-              color: 'white',
-              border: 'none',
-              borderRadius: '5px',
-              padding: '10px',
-              cursor: 'pointer',
-              height: 'fit-content'
-            }}
-          >
-            ❌
-          </button>
-        </ItemLista>
+              {/* O Botão de Excluir estilizado */}
+              <button 
+                onClick={() => Remover(item)}
+                style={{
+                  backgroundColor: 'white',
+                  color: 'black',
+                  border: 'none',
+                  padding: '10px',
+                  cursor: 'pointer',
+                  height: 'fit-content'
+                }}
+              >
+                ❌
+              </button>
+            </ItemLista>
       )
     })
   }
